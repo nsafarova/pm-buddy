@@ -2,9 +2,16 @@
 
 An AI thinking partner for pressure testing feature ideas before you build them.
 
-Enter a feature idea. PM Buddy asks three clarifying questions, then produces a structured case: customer segment, value assessment, validation approach, metrics, prioritization, and a verdict (Build, Validate further, or Don't build). Cases get pattern tags so you can spot recurring issues across ideas.
+Enter a feature idea. PM Buddy asks three clarifying questions, researches the product on the web (with sources), then produces a structured case grounded in real PM frameworks: customer segment and job to be done, Cagan's four product risks, Kano, riskiest assumptions with cheap tests, HEART based metrics, a RICE score (Reach x Impact x Confidence / Effort), and a verdict (Build, Validate further, or Don't build). Verdict guardrails stop a BUILD stamp when value risk is high or RICE confidence is under 50%. If the verdict is Build, one click drafts a PRD you can copy or download as Markdown. Cases get pattern tags so you can spot recurring issues across ideas.
 
 Built by Nikki Safarova as a solo project. Plain HTML and JavaScript with a small Vercel serverless function that calls the Google Gemini API on its free tier.
+
+## Files
+
+- `index.html`: landing page, name gate and styles
+- `app.js`: app logic, rendering, PRD generation and export
+- `prompts.js`: the framework grounded prompts (edit these to tune output quality)
+- `api/generate.js`: serverless proxy to Gemini (JSON mode, Google Search grounding with sources)
 
 ## Run it
 

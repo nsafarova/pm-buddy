@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>PM Buddy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PM Buddy pressure tests feature ideas with real PM frameworks (RICE, four product risks, JTBD, HEART) and turns the good ones into a PRD.">
+<title>PM Buddy: pressure test a feature idea</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -345,19 +347,157 @@
   }
   .user-chip a{color:var(--amber); cursor:pointer; text-decoration:none;}
   .user-chip a:hover{text-decoration:underline;}
+
+  .mono-note{font-size:11px; color:var(--muted); font-family:'JetBrains Mono',monospace; margin:0 0 14px;}
+  .note{font-size:12px !important; color:var(--muted) !important;}
+  .note a{color:var(--amber);}
+  .note-inline{color:var(--muted); font-size:12px;}
+  .section-sub.inline{display:inline; margin-left:10px;}
+  .back{margin:14px 0 0; text-align:center; font-size:12px;}
+  .back a{color:var(--muted); cursor:pointer;}
+  .back a:hover{color:var(--amber);}
+  details.research summary{cursor:pointer; list-style:none; margin:0;}
+  details.research summary::-webkit-details-marker{display:none;}
+  details.research[open] summary{margin-bottom:12px;}
+  details.research summary .section-title{display:inline; margin:0;}
+  details.research summary::after{content:" +"; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:12px;}
+  details.research[open] summary::after{content:" −";}
+  .section-body a{color:var(--amber);}
+  .risk-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:10px;}
+  @media (max-width:560px){.risk-grid{grid-template-columns:1fr;}}
+  .risk-cell{background:var(--field-bg); border:1px solid var(--line); border-radius:8px; padding:11px 12px;}
+  .risk-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;}
+  .risk-name{font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--chalk-dim);}
+  .risk-level{font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; padding:2px 8px; border-radius:9px; color:#fff;}
+  .risk-level.low{background:var(--sage);} .risk-level.med{background:var(--amber);} .risk-level.high{background:var(--rust);}
+  .risk-note{font-size:13px; line-height:1.45; color:var(--chalk-dim);}
+  .assumption{display:flex; gap:10px; margin:0 0 10px; font-size:14px; line-height:1.5; color:var(--chalk-dim);}
+  .assumption strong{color:var(--ink);}
+  .atype{flex-shrink:0; align-self:flex-start; font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; color:var(--amber); background:var(--amber-dim); border-radius:8px; padding:3px 7px; margin-top:2px;}
+  .prd-cta{border-color:var(--sage);}
+  .prd-cta .section-title{color:var(--sage);}
+  .prd .lead{font-size:15px; color:var(--ink);}
+  .prd h3{font-family:'Space Grotesk',sans-serif; font-size:14px; margin:20px 0 8px; color:var(--ink); border-top:1px solid var(--line); padding-top:14px;}
+  .prd-actions{display:flex; gap:8px; flex-shrink:0;}
+  .table-wrap{overflow-x:auto; margin:0 0 10px;}
+  .prd table{border-collapse:collapse; width:100%; font-size:13px;}
+  .prd th{text-align:left; font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); padding:6px 8px; border-bottom:1px solid var(--line);}
+  .prd td{padding:8px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.45; color:var(--chalk-dim);}
+  .story{display:flex; gap:10px; margin-bottom:12px; font-size:14px; line-height:1.5; color:var(--chalk-dim);}
+  .prio{flex-shrink:0; align-self:flex-start; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; color:#fff; background:var(--amber); border-radius:8px; padding:3px 7px; margin-top:2px;}
+  .login-card .back{margin-top:16px;}
+
+  /* Landing page */
+  .landing{max-width:880px; margin:0 auto; padding:24px 24px 60px;}
+  .l-nav{display:flex; justify-content:space-between; align-items:center; margin-bottom:56px;}
+  .l-nav .brand{margin:0;}
+  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); margin-bottom:14px;}
+  .hero-title{font-size:44px; line-height:1.08; margin:0 0 16px; max-width:720px; letter-spacing:-0.01em;}
+  .hero-sub{font-size:17px; line-height:1.55; color:var(--chalk-dim); max-width:640px; margin:0 0 26px;}
+  .hero-cta{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+  button.primary.big{padding:14px 26px; font-size:16px;}
+  .hero-note{font-size:12px; color:var(--muted); font-family:'JetBrains Mono',monospace;}
+  @media (max-width:640px){.hero-title{font-size:32px;} .l-nav{margin-bottom:36px;}}
+  .l-section{margin-top:60px;}
+  .l-label{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); margin-bottom:14px;}
+  .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  @media (max-width:720px){.steps{grid-template-columns:1fr;}}
+  .step{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px;}
+  .step-n{width:26px; height:26px; border-radius:50%; background:var(--amber-dim); color:var(--amber); font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; margin-bottom:12px;}
+  .step h3{font-family:'Space Grotesk',sans-serif; font-size:16px; margin:0 0 6px;}
+  .step p{font-size:14px; line-height:1.5; color:var(--chalk-dim); margin:0;}
+  .chips{display:flex; flex-wrap:wrap; gap:8px;}
+  .chips span{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--chalk-dim); background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:6px 12px;}
+  .sample{margin:0;}
+  .sample-top{display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:6px; flex-wrap:wrap;}
+  .sample-idea{font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:600;}
+  .sample-stamp{font-size:13px; padding:8px 14px; animation:none; transform:rotate(-3deg);}
+  .sample-line{margin-top:14px; font-size:13px; line-height:1.55; color:var(--chalk-dim);}
+  .examples{display:flex; flex-wrap:wrap; gap:10px;}
+  .example{background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:11px 14px; font-family:'Inter',sans-serif; font-size:13px; color:var(--ink); cursor:pointer; text-align:left;}
+  .example:hover{border-color:var(--amber); color:var(--amber);}
+  .l-foot{margin-top:70px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--muted);}
+  .l-foot a{color:var(--amber); text-decoration:none;}
 </style>
 </head>
 <body>
+<div id="landingScreen" style="display:none;">
+  <div class="landing">
+    <nav class="l-nav">
+      <div class="brand">PM <span>Buddy</span></div>
+      <button class="new-case-btn" data-start>Try it free</button>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">Feature validation for product managers</div>
+      <h1 class="hero-title">Pressure test a feature idea before you build it.</h1>
+      <p class="hero-sub">Describe an idea. PM Buddy asks three sharp questions, researches the product, and builds an evidence based case with a clear verdict. If it is worth building, it drafts the PRD.</p>
+      <div class="hero-cta">
+        <button class="primary big" data-start>Try it free →</button>
+        <span class="hero-note">No password, 10 free cases</span>
+      </div>
+    </section>
+
+    <section class="l-section">
+      <div class="steps">
+        <div class="step"><div class="step-n">1</div><h3>Describe the idea</h3><p>Any feature, any product. Add a company name and PM Buddy researches it live, with sources.</p></div>
+        <div class="step"><div class="step-n">2</div><h3>Answer three questions</h3><p>Questions aimed at your riskiest assumptions, not generic prompts.</p></div>
+        <div class="step"><div class="step-n">3</div><h3>Get the case and the call</h3><p>Segment, risks, validation plan, metrics, a RICE score and a verdict. Good ideas become a PRD.</p></div>
+      </div>
+    </section>
+
+    <section class="l-section">
+      <div class="l-label">Grounded in real PM frameworks</div>
+      <div class="chips">
+        <span>RICE</span><span>Cagan's four risks</span><span>Jobs to be done</span><span>Kano</span><span>Assumption mapping</span><span>Google HEART</span>
+      </div>
+    </section>
+
+    <section class="l-section">
+      <div class="l-label">Example output (illustrative)</div>
+      <div class="sample card">
+        <div class="sample-top">
+          <div>
+            <div class="section-sub">Idea</div>
+            <div class="sample-idea">Weekly summary email for a note taking app</div>
+          </div>
+          <div class="stamp validate sample-stamp">Validate further</div>
+        </div>
+        <div class="risk-grid">
+          <div class="risk-cell"><div class="risk-head"><span class="risk-name">value</span><span class="risk-level med">medium</span></div><div class="risk-note">Users may already review notes in app.</div></div>
+          <div class="risk-cell"><div class="risk-head"><span class="risk-name">feasibility</span><span class="risk-level low">low</span></div><div class="risk-note">Uses existing data and email.</div></div>
+        </div>
+        <div class="sample-line"><strong>Riskiest assumption:</strong> people want to be reminded of old notes. <strong>Cheapest test:</strong> manual digest to 50 users, pass if 30% open it twice.</div>
+      </div>
+    </section>
+
+    <section class="l-section">
+      <div class="l-label">Try an example</div>
+      <div class="examples">
+        <button class="example" data-example="Add streak freezes so a missed day does not reset a learner's streak" data-product="Duolingo">Streak freezes for a language app</button>
+        <button class="example" data-example="Let customers schedule recurring reports that are emailed to their team" data-product="Amplitude">Scheduled report emails for an analytics tool</button>
+        <button class="example" data-example="Add a group booking option so a team can pick one meeting time together" data-product="Calendly">Group booking for a scheduling tool</button>
+      </div>
+    </section>
+
+    <footer class="l-foot">
+      <span>Built by Nikki Safarova. Free demo, powered by Google Gemini. Cases stay in your browser.</span>
+      <span><a href="https://github.com/nsafarova/pm-buddy" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/nssafarova" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </footer>
+  </div>
+</div>
+
 <div id="loginScreen" class="login-wrap" style="display:none;">
   <div class="login-card">
     <div class="brand">PM <span>Buddy</span></div>
     <h2>Who's building cases today?</h2>
-    <p>Just a name, not a password. It keeps your case log separate from anyone else using this browser.</p>
+    <p>Just a name, not a password. It keeps your case log separate from anyone else using this browser. Cases are saved in this browser only.</p>
     <div class="field">
       <input type="text" id="loginNameInput" placeholder="e.g. Nikki">
     </div>
     <div id="loginError"></div>
     <button class="primary" id="loginBtn" style="width:100%;">Continue →</button>
+    <p class="back"><a id="loginBackLink">← Back</a></p>
   </div>
 </div>
 
@@ -388,433 +528,7 @@
   </section>
 </div>
 
-<script>
-const STORAGE_INDEX_KEY = "case-index";
-let current = { id: null, ideaText: "", productName: "", research: false, questions: [], answers: [], analysis: null, researchContext: "" };
-let currentUser = null;
-
-// ---------- Soft demo usage cap (per device, not per name) ----------
-const DEMO_CASE_LIMIT = 10;
-function getDemoCount() {
-  return parseInt(localStorage.getItem("pmbuddy-demo-count") || "0", 10);
-}
-function incrementDemoCount() {
-  localStorage.setItem("pmbuddy-demo-count", String(getDemoCount() + 1));
-}
-function demoRemaining() {
-  return Math.max(0, DEMO_CASE_LIMIT - getDemoCount());
-}
-
-function nsKey(key) {
-  return `pmbuddy:${currentUser}:${key}`;
-}
-
-// ---------- Local storage layer (namespaced per user) ----------
-async function storageGet(key) {
-  try {
-    const v = localStorage.getItem(nsKey(key));
-    return v !== null ? { value: v } : null;
-  } catch (e) { return null; }
-}
-async function storageSet(key, value) {
-  try { localStorage.setItem(nsKey(key), value); return true; } catch (e) { return false; }
-}
-
-// ---------- Session ----------
-function initSession() {
-  const saved = localStorage.getItem("pmbuddy-current-user");
-  if (saved) {
-    currentUser = saved;
-    showApp();
-  } else {
-    showLogin();
-  }
-}
-
-function showLogin() {
-  document.getElementById("loginScreen").style.display = "flex";
-  document.getElementById("appScreen").style.display = "none";
-  document.getElementById("loginNameInput").value = "";
-  document.getElementById("loginError").innerHTML = "";
-}
-
-function showApp() {
-  document.getElementById("loginScreen").style.display = "none";
-  document.getElementById("appScreen").style.display = "block";
-  document.getElementById("userChip").innerHTML = `Signed in as <strong>${currentUser}</strong> · <a id="switchUserLink">switch</a>`;
-  document.getElementById("switchUserLink").addEventListener("click", () => {
-    localStorage.removeItem("pmbuddy-current-user");
-    currentUser = null;
-    showLogin();
-  });
-  renderIntakeView();
-  renderSidebar();
-}
-
-document.getElementById("loginBtn").addEventListener("click", () => {
-  const name = document.getElementById("loginNameInput").value.trim();
-  const errBox = document.getElementById("loginError");
-  if (!name) {
-    errBox.innerHTML = '<div class="error-banner">Enter a name to continue.</div>';
-    return;
-  }
-  currentUser = name;
-  localStorage.setItem("pmbuddy-current-user", name);
-  showApp();
-});
-document.getElementById("loginNameInput").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") document.getElementById("loginBtn").click();
-});
-
-async function callClaude(messages, tools) {
-  const body = { messages };
-  if (tools) body.tools = tools;
-  const res = await fetch("/api/generate", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(65000)
-  });
-  if (!res.ok) throw new Error((res.status === 503 || res.status === 504) ? "Google\u2019s AI is busy right now, please retry in a minute (503)" : "API error " + res.status);
-  return res.json();
-}
-
-function extractText(data) {
-  return (data.content || []).filter(b => b.type === "text").map(b => b.text).join("\n");
-}
-
-function parseJSONSafe(text) {
-  const clean = text.replace(/```json|```/g, "").trim();
-  return JSON.parse(clean);
-}
-
-function el(html) {
-  const d = document.createElement("div");
-  d.innerHTML = html.trim();
-  return d.firstElementChild;
-}
-
-// ---------- Storage ----------
-async function loadIndex() {
-  try {
-    const r = await storageGet(STORAGE_INDEX_KEY);
-    return r ? JSON.parse(r.value) : [];
-  } catch (e) { return []; }
-}
-async function saveIndex(idx) {
-  try { await storageSet(STORAGE_INDEX_KEY, JSON.stringify(idx)); } catch (e) {}
-}
-async function saveCase() {
-  const idx = await loadIndex();
-  const title = (current.productName ? current.productName + " — " : "") + current.ideaText.slice(0, 46) + (current.ideaText.length > 46 ? "…" : "");
-  const tags = (current.analysis && current.analysis.tags) ? current.analysis.tags : [];
-  const entry = { id: current.id, title, createdAt: new Date().toISOString(), tags };
-  const filtered = idx.filter(e => e.id !== current.id);
-  filtered.unshift(entry);
-  await saveIndex(filtered);
-  try { await storageSet("case:" + current.id, JSON.stringify(current)); } catch (e) {}
-  renderSidebar();
-}
-let activeTag = null;
-
-async function renderSidebar() {
-  const idx = await loadIndex();
-  const filterBox = document.getElementById("tagFilter");
-  const list = document.getElementById("caseList");
-
-  const allTags = Array.from(new Set(idx.flatMap(e => e.tags || []))).sort();
-  filterBox.innerHTML = "";
-  if (allTags.length) {
-    allTags.forEach(tag => {
-      const chip = el(`<button class="tag-chip${activeTag === tag ? " active" : ""}">${tag}</button>`);
-      chip.addEventListener("click", () => {
-        activeTag = activeTag === tag ? null : tag;
-        renderSidebar();
-      });
-      filterBox.appendChild(chip);
-    });
-  }
-
-  const filtered = activeTag ? idx.filter(e => (e.tags || []).includes(activeTag)) : idx;
-
-  if (!filtered.length) {
-    list.innerHTML = `<div class="empty-log">${activeTag ? "No cases with that tag yet" : "No cases yet"}</div>`;
-    return;
-  }
-  list.innerHTML = "";
-  filtered.forEach(e => {
-    const d = new Date(e.createdAt);
-    const tagsHtml = (e.tags || []).length ? `<div class="tags">${e.tags.map(t => `<span>${t}</span>`).join("")}</div>` : "";
-    const item = el(`<div class="case-item">${e.title}<span class="date">${d.toLocaleDateString()}</span>${tagsHtml}</div>`);
-    item.addEventListener("click", () => loadCase(e.id));
-    list.appendChild(item);
-  });
-}
-async function loadCase(id) {
-  try {
-    const r = await storageGet("case:" + id);
-    if (!r) return;
-    current = JSON.parse(r.value);
-    if (current.analysis) renderAnalysisView();
-    else if (current.questions.length) renderQuestionsView();
-    else renderIntakeView();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  } catch (e) {}
-}
-
-// ---------- Views ----------
-function renderIntakeView() {
-  const content = document.getElementById("content");
-  content.innerHTML = "";
-  const card = el(`
-    <div class="card">
-      <div class="field">
-        <label>Feature idea</label>
-        <textarea id="ideaInput" rows="4" placeholder="Describe the feature you're considering, in your own words...">${current.ideaText}</textarea>
-      </div>
-      <div class="field">
-        <label>Product / company (optional)</label>
-        <input type="text" id="productInput" placeholder="e.g. Amplitude, Duolingo, IronCore" value="${current.productName}">
-      </div>
-      <div class="toggle-row">
-        <div class="toggle" id="researchToggle"><div class="knob"></div></div>
-        <span class="toggle-label">Research this product live before analyzing</span>
-      </div>
-      <div class="toggle-hint">Uses web search to ground the case in real product context.</div>
-      <div id="intakeError"></div>
-      <p style="font-size:11px; color:var(--muted); font-family:'JetBrains Mono',monospace; margin:0 0 14px;">${demoRemaining()} of ${DEMO_CASE_LIMIT} free demo cases left on this device</p>
-      <button class="primary" id="sharpenBtn">Sharpen this idea →</button>
-    </div>
-  `);
-  content.appendChild(card);
-
-  const toggle = document.getElementById("researchToggle");
-  toggle.classList.toggle("on", current.research);
-  toggle.addEventListener("click", () => {
-    current.research = !current.research;
-    toggle.classList.toggle("on", current.research);
-  });
-
-  document.getElementById("sharpenBtn").addEventListener("click", async () => {
-    const idea = document.getElementById("ideaInput").value.trim();
-    const product = document.getElementById("productInput").value.trim();
-    const errBox = document.getElementById("intakeError");
-    errBox.innerHTML = "";
-    if (demoRemaining() <= 0) {
-      errBox.innerHTML = '<div class="error-banner">This device has used its free demo cases. Reach out if you would like to keep testing PM Buddy.</div>';
-      return;
-    }
-    if (!idea) {
-      errBox.innerHTML = '<div class="error-banner">Add a feature description first.</div>';
-      return;
-    }
-    current.ideaText = idea;
-    current.productName = product;
-    current.id = current.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
-
-    const btn = document.getElementById("sharpenBtn");
-    btn.disabled = true;
-    btn.innerHTML = '<span class="loading">Thinking through this <span class="dot"></span><span class="dot"></span><span class="dot"></span></span>';
-
-    try {
-      const sys = `You are a sharp, experienced PM helping a colleague clarify a feature idea before it gets properly scoped. Given only the feature description below (and optionally a product/company name), ask exactly 3 concise, specific clarifying questions whose answers would meaningfully change how you'd evaluate this idea (e.g. about the assumed problem, the target user, constraints, or what's already been tried). Do not ask generic questions. Respond ONLY with raw JSON, no markdown fences, no preamble, in this exact shape: {"questions": ["...", "...", "..."]}`;
-      const userMsg = `Feature idea: ${idea}\nProduct/company: ${product || "(not specified)"}`;
-      const data = await callClaude([{ role: "user", content: sys + "\n\n" + userMsg }]);
-      const parsed = parseJSONSafe(extractText(data));
-      current.questions = parsed.questions || [];
-      current.answers = current.questions.map(() => "");
-      renderQuestionsView();
-    } catch (e) {
-      errBox.innerHTML = '<div class="error-banner">Something went wrong reaching the AI. If you see this often, the free daily limit may be used up. Try again later. (' + e.message + ')</div>';
-      btn.disabled = false;
-      btn.innerHTML = "Sharpen this idea →";
-    }
-  });
-}
-
-function renderQuestionsView() {
-  const content = document.getElementById("content");
-  content.innerHTML = "";
-  const card = el(`
-    <div class="card">
-      <div class="section-title">A few things to nail down</div>
-      <div class="section-sub">Answer briefly, gut instinct is fine</div>
-      <div id="qList"></div>
-      <div id="qError"></div>
-      <button class="primary" id="buildBtn">Build the case →</button>
-    </div>
-  `);
-  content.appendChild(card);
-  const qList = document.getElementById("qList");
-  current.questions.forEach((q, i) => {
-    const item = el(`
-      <div class="q-item">
-        <div class="q-text">${q}</div>
-        <input type="text" data-idx="${i}" value="${current.answers[i] || ""}" placeholder="Your answer...">
-      </div>
-    `);
-    qList.appendChild(item);
-  });
-
-  document.getElementById("buildBtn").addEventListener("click", async () => {
-    const inputs = qList.querySelectorAll("input");
-    inputs.forEach(inp => { current.answers[parseInt(inp.dataset.idx)] = inp.value.trim(); });
-
-    const btn = document.getElementById("buildBtn");
-    const errBox = document.getElementById("qError");
-    errBox.innerHTML = "";
-    btn.disabled = true;
-    btn.innerHTML = '<span class="loading">' + (current.research ? "Researching, then " : "") + 'building the case <span class="dot"></span><span class="dot"></span><span class="dot"></span></span>';
-
-    try {
-      let researchContext = "";
-      if (current.research && current.productName) {
-        const researchData = await callClaude(
-          [{ role: "user", content: `Research the product "${current.productName}" on the web. Summarize its core value proposition, target users, and any recent relevant product news in 4-6 sentences of plain prose.` }],
-          [{ type: "web_search_20250305", name: "web_search" }]
-        );
-        researchContext = extractText(researchData);
-        current.researchContext = researchContext;
-      }
-
-      const qaPairs = current.questions.map((q, i) => `Q: ${q}\nA: ${current.answers[i] || "(no answer given)"}`).join("\n");
-      const sys = `You are a senior product manager conducting a rigorous, honest feature validation review, the way you would when scoping a feature with your team or answering a product-sense interview question. Be specific and concrete, avoid generic filler. Respond ONLY with raw JSON, no markdown fences, no preamble, in this exact shape:
-{
- "customer_segment": {"primary_segment": "...", "underlying_need": "...", "why_this_segment": "..."},
- "value_assessment": {"worth_building": "...", "key_risks": ["...", "..."]},
- "validation_approach": {"cheap_tests": ["...", "..."], "mvp_scope": "...", "assumptions_to_check": ["...", "..."]},
- "metrics": {"leading_indicators": ["...", "..."], "lagging_indicators": ["...", "..."]},
- "prioritization": {"reach": 1-10, "impact": 1-10, "confidence": 1-10, "effort": 1-10, "reasoning": "..."},
- "verdict": "BUILD" | "VALIDATE FURTHER" | "DON'T BUILD",
- "verdict_reasoning": "...",
- "tags": ["...", "..."]
-}
-For "tags", give 2-4 short lowercase pattern labels (1-3 words each) that categorize the KIND of product issue this case surfaces, so similar cases can be grouped later — e.g. "brand mismatch", "vanity metric", "trust gap", "cold start", "social feature", "retention lever", "technical debt tradeoff". Pick labels that would genuinely recur across other unrelated products, not labels specific to this one idea.
-Keep every string field under 2 sentences and every array to at most 3 items.`;
-      const userMsg = `Feature idea: ${current.ideaText}\nProduct/company: ${current.productName || "(not specified)"}\n${researchContext ? "Real product context from research:\n" + researchContext + "\n" : ""}\nClarifying Q&A:\n${qaPairs}`;
-      const data = await callClaude([{ role: "user", content: sys + "\n\n" + userMsg }]);
-      current.analysis = parseJSONSafe(extractText(data));
-      incrementDemoCount();
-      await saveCase();
-      renderAnalysisView();
-    } catch (e) {
-      errBox.innerHTML = '<div class="error-banner">Something went wrong building the case. Try again. (' + e.message + ')</div>';
-      btn.disabled = false;
-      btn.innerHTML = "Build the case →";
-    }
-  });
-}
-
-function verdictClass(v) {
-  if (v === "BUILD") return "build";
-  if (v === "DON'T BUILD") return "dont";
-  return "validate";
-}
-
-function renderAnalysisView() {
-  const content = document.getElementById("content");
-  content.innerHTML = "";
-  const a = current.analysis;
-  if (!a) { renderIntakeView(); return; }
-
-  const wrap = el(`<div></div>`);
-
-  if (a.tags && a.tags.length) {
-    wrap.appendChild(el(`<div class="analysis-tags">${a.tags.map(t => `<span>${t}</span>`).join("")}</div>`));
-  }
-
-  wrap.appendChild(el(`
-    <div class="card">
-      <div class="section-title">The idea</div>
-      <div class="section-sub">${current.productName || "General"}</div>
-      <div class="section-body"><p>${current.ideaText}</p></div>
-    </div>
-  `));
-
-  wrap.appendChild(el(`
-    <div class="card">
-      <div class="section-title">Who it's for</div>
-      <div class="section-sub">Customer segment</div>
-      <div class="section-body">
-        <p><strong>${a.customer_segment.primary_segment}</strong></p>
-        <p>${a.customer_segment.underlying_need}</p>
-        <p>${a.customer_segment.why_this_segment}</p>
-      </div>
-    </div>
-  `));
-
-  wrap.appendChild(el(`
-    <div class="card">
-      <div class="section-title">Is it worth building</div>
-      <div class="section-sub">Value assessment</div>
-      <div class="section-body">
-        <p>${a.value_assessment.worth_building}</p>
-        <ul>${a.value_assessment.key_risks.map(r => `<li>${r}</li>`).join("")}</ul>
-      </div>
-    </div>
-  `));
-
-  wrap.appendChild(el(`
-    <div class="card">
-      <div class="section-title">How to validate before you build</div>
-      <div class="section-sub">Validation approach</div>
-      <div class="section-body">
-        <ul>${a.validation_approach.cheap_tests.map(t => `<li>${t}</li>`).join("")}</ul>
-        <p><strong>MVP scope:</strong> ${a.validation_approach.mvp_scope}</p>
-        <p><strong>Assumptions to check first:</strong></p>
-        <ul>${a.validation_approach.assumptions_to_check.map(t => `<li>${t}</li>`).join("")}</ul>
-      </div>
-    </div>
-  `));
-
-  wrap.appendChild(el(`
-    <div class="card">
-      <div class="section-title">What tells you it's working</div>
-      <div class="section-sub">Success metrics</div>
-      <div class="section-body">
-        <p><strong>Leading indicators</strong></p>
-        <ul>${a.metrics.leading_indicators.map(t => `<li>${t}</li>`).join("")}</ul>
-        <p><strong>Lagging indicators</strong></p>
-        <ul>${a.metrics.lagging_indicators.map(t => `<li>${t}</li>`).join("")}</ul>
-      </div>
-    </div>
-  `));
-
-  const p = a.prioritization;
-  const score = ((p.reach + p.impact + p.confidence) / Math.max(p.effort, 1)).toFixed(1);
-  wrap.appendChild(el(`
-    <div class="card">
-      <div class="section-title">Where this ranks</div>
-      <div class="section-sub">RICE-style prioritization</div>
-      <div class="rice-grid">
-        <div class="rice-cell"><div class="val">${p.reach}</div><div class="lbl">Reach</div></div>
-        <div class="rice-cell"><div class="val">${p.impact}</div><div class="lbl">Impact</div></div>
-        <div class="rice-cell"><div class="val">${p.confidence}</div><div class="lbl">Confidence</div></div>
-        <div class="rice-cell"><div class="val">${p.effort}</div><div class="lbl">Effort</div></div>
-      </div>
-      <div class="section-body"><p><strong>Composite score: ${score}</strong> — ${p.reasoning}</p></div>
-    </div>
-  `));
-
-  wrap.appendChild(el(`
-    <div class="verdict-wrap">
-      <div class="stamp ${verdictClass(a.verdict)}">${a.verdict}</div>
-    </div>
-  `));
-  wrap.appendChild(el(`<div class="card"><div class="section-body"><p>${a.verdict_reasoning}</p></div></div>`));
-
-  content.appendChild(wrap);
-}
-
-function startNewCase() {
-  current = { id: null, ideaText: "", productName: "", research: false, questions: [], answers: [], analysis: null, researchContext: "" };
-  renderIntakeView();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-document.getElementById("newCaseBtn").addEventListener("click", startNewCase);
-document.getElementById("newCaseBtnTop").addEventListener("click", startNewCase);
-
-initSession();
-</script>
+<script src="/prompts.js"></script>
+<script src="/app.js"></script>
 </body>
 </html>
