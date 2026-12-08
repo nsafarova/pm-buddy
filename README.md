@@ -26,3 +26,10 @@ The key stays on the server in `api/generate.js`. The browser never sees it. Cas
 
 - Free tier prompts may be used by Google to improve its products, so do not enter anything confidential.
 - The free tier has daily limits. If they are used up, the app shows an error until the limit resets.
+
+## Teardown mode and PDF export
+
+- **Product teardown**: pick a product (and optional focus), PM Buddy researches it with sources, then writes snapshot, positioning, journey, growth and money, strengths, weaknesses, metrics, three opportunities and a strategic take. Each opportunity has a "Validate this idea" button that opens a feature case.
+- **Levels**: entry, working or senior depth changes how the analysis is framed.
+- **Short PDFs**: feature case, PRD and teardown export to a one to two page PDF (PRD about three) through the browser print dialog, with an optional "Prepared by" name. Nothing leaves the browser.
+- Files: `teardown.js` (teardown mode), `pdf.js` (print layouts).

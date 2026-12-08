@@ -418,6 +418,65 @@
   .example:hover{border-color:var(--amber); color:var(--amber);}
   .l-foot{margin-top:70px; padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:12px; color:var(--muted);}
   .l-foot a{color:var(--amber); text-decoration:none;}
+
+  /* modes, teardown, export */
+  .mode-tabs{display:flex; gap:6px; margin:14px 0 4px;}
+  .mode-tab{font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:600; padding:8px 16px; border-radius:9px; border:1px solid var(--line); background:var(--surface); color:var(--chalk-dim); cursor:pointer;}
+  .mode-tab:hover{border-color:var(--amber); color:var(--amber);}
+  .mode-tab.active{background:var(--amber); border-color:var(--amber); color:#fff;}
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:640px){.two-col{grid-template-columns:1fr;}}
+  .opp{display:flex; gap:14px; padding:14px 0; border-top:1px solid var(--line);}
+  .opp:first-child{border-top:0;}
+  .opp-n{flex-shrink:0; width:26px; height:26px; border-radius:50%; background:var(--amber-dim); color:var(--amber); font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center;}
+  .opp .new-case-btn{margin-top:10px;}
+  .export-bar{display:flex; align-items:center; justify-content:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:14px;}
+  .author-lab{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted);}
+  .author-lab input{width:170px; padding:7px 10px; border:1px solid var(--line); border-radius:8px; background:var(--field-bg); font:inherit; font-size:13px; color:var(--ink);}
+  .type-label{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.04em; color:var(--amber); background:var(--amber-dim); border-radius:6px; padding:2px 6px; margin-right:8px;}
+  .type-label.td{color:#fff; background:var(--sage);}
+  select{font:inherit; font-size:14px; padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:var(--field-bg); color:var(--ink); max-width:100%;}
+
+  /* print / PDF */
+  #printRoot{display:none;}
+  @media print{
+    @page{size:Letter; margin:0.55in;}
+    body{background:#fff !important; min-height:0;}
+    body > *:not(#printRoot){display:none !important;}
+    #printRoot{display:block !important;}
+    .pdf{font-family:'Inter',Arial,sans-serif; font-size:9.5pt; line-height:1.4; color:#1c1b18;}
+    .pdf-head{border-bottom:2px solid #1c1b18; padding-bottom:8px; margin-bottom:10px;}
+    .pdf-brand{font-family:'JetBrains Mono',monospace; font-size:8pt; text-transform:uppercase; letter-spacing:.06em; color:#7a746a;}
+    .pdf h1{font-family:'Space Grotesk',Arial,sans-serif; font-size:17pt; line-height:1.2; margin:3px 0 4px;}
+    .pdf-meta{font-size:8.5pt; color:#7a746a;}
+    .pdf-block{margin:0 0 9px; break-inside:avoid;}
+    .pdf-h{font-family:'Space Grotesk',Arial,sans-serif; font-size:10pt; font-weight:700; text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid #ddd8cc; padding-bottom:2px; margin-bottom:4px;}
+    .pdf p{margin:0 0 3px;} .pdf ul{margin:2px 0 3px; padding-left:16px;} .pdf li{margin:0 0 2px;}
+    .pdf-cols{display:grid; grid-template-columns:1fr 1fr; gap:0 18px;}
+    .pdf-verdict{display:flex; gap:12px; align-items:flex-start; margin:0 0 8px;}
+    .pdf-stamp{flex-shrink:0; font-family:'Space Grotesk',Arial,sans-serif; font-weight:700; font-size:10pt; text-transform:uppercase; padding:4px 10px; border:2px solid; border-radius:4px;}
+    .pdf-stamp.build{color:#2E9166;} .pdf-stamp.dont{color:#C7503F;} .pdf-stamp.validate{color:#B8741A;}
+    .pdf-verdict-text{font-size:10pt;}
+    .pdf-rice{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:8.5pt; color:#55504a; margin-bottom:8px;}
+    .pdf-score{margin-left:auto; color:#1c1b18;}
+    .pdf-risks{display:grid; grid-template-columns:1fr 1fr; gap:6px 14px;}
+    .pdf-risk{break-inside:avoid; font-size:9pt;}
+    .pdf-risk-h{display:flex; justify-content:space-between; font-weight:700; text-transform:capitalize;}
+    .pdf-lvl{font-family:'JetBrains Mono',monospace; font-size:7.5pt; text-transform:uppercase; color:#fff; border-radius:7px; padding:1px 6px;}
+    .pdf-lvl.low{background:#2E9166;} .pdf-lvl.med{background:#B8741A;} .pdf-lvl.high{background:#C7503F;}
+    .pdf-table{width:100%; border-collapse:collapse; font-size:8.5pt;}
+    .pdf-table th,.pdf-table td{border:1px solid #ddd8cc; padding:3px 5px; text-align:left; vertical-align:top;}
+    .pdf-table th{background:#f3f0e8;}
+    .pdf-opp{display:flex; gap:8px; margin-bottom:5px; break-inside:avoid;}
+    .pdf-opp-n{flex-shrink:0; width:16px; height:16px; border-radius:50%; background:#1c1b18; color:#fff; font-size:8pt; text-align:center; line-height:16px;}
+    .pdf-note,.pdf-sources{font-size:8pt; color:#7a746a;}
+    .pdf-sources{margin-top:4px;}
+    .pdf-foot{margin-top:10px; padding-top:5px; border-top:1px solid #ddd8cc; font-size:7.5pt; color:#7a746a;}
+    .pdf-prd h2,.pdf-prd h3{font-family:'Space Grotesk',Arial,sans-serif; font-size:10pt; margin:8px 0 3px; text-transform:uppercase; letter-spacing:.04em; border-bottom:1px solid #ddd8cc;}
+    .pdf-prd h4{font-size:9.5pt; margin:5px 0 2px;}
+    .pdf-prd table{width:100%; border-collapse:collapse; font-size:8.5pt;}
+    .pdf-prd th,.pdf-prd td{border:1px solid #ddd8cc; padding:3px 5px; text-align:left; vertical-align:top;}
+  }
 </style>
 </head>
 <body>
@@ -429,9 +488,9 @@
     </nav>
 
     <section class="hero">
-      <div class="eyebrow">Feature validation for product managers</div>
-      <h1 class="hero-title">Pressure test a feature idea before you build it.</h1>
-      <p class="hero-sub">Describe an idea. PM Buddy asks three sharp questions, researches the product, and builds an evidence based case with a clear verdict. If it is worth building, it drafts the PRD.</p>
+      <div class="eyebrow">A workspace for product managers</div>
+      <h1 class="hero-title">Think like a PM. Build the case, then export it.</h1>
+      <p class="hero-sub">Pressure test a feature idea or tear down a product. PM Buddy researches live, builds an evidence based case at your level, drafts the PRD when an idea is worth building, and exports a short PDF.</p>
       <div class="hero-cta">
         <button class="primary big" data-start>Try it free →</button>
         <span class="hero-note">No password, 10 free cases</span>
@@ -440,9 +499,9 @@
 
     <section class="l-section">
       <div class="steps">
-        <div class="step"><div class="step-n">1</div><h3>Describe the idea</h3><p>Any feature, any product. Add a company name and PM Buddy researches it live, with sources.</p></div>
-        <div class="step"><div class="step-n">2</div><h3>Answer three questions</h3><p>Questions aimed at your riskiest assumptions, not generic prompts.</p></div>
-        <div class="step"><div class="step-n">3</div><h3>Get the case and the call</h3><p>Segment, risks, validation plan, metrics, a RICE score and a verdict. Good ideas become a PRD.</p></div>
+        <div class="step"><div class="step-n">1</div><h3>Pick a mode</h3><p>Validate a feature idea, or tear down any product. Choose entry, working or senior depth.</p></div>
+        <div class="step"><div class="step-n">2</div><h3>Research with sources</h3><p>Live research on the product, with sources. Features also get three sharp questions.</p></div>
+        <div class="step"><div class="step-n">3</div><h3>Get a case you can share</h3><p>A verdict or strategic take, a PRD for good ideas, and a one to two page PDF.</p></div>
       </div>
     </section>
 
@@ -476,6 +535,8 @@
       <div class="examples">
         <button class="example" data-example="Add streak freezes so a missed day does not reset a learner's streak" data-product="Duolingo">Streak freezes for a language app</button>
         <button class="example" data-example="Let customers schedule recurring reports that are emailed to their team" data-product="Amplitude">Scheduled report emails for an analytics tool</button>
+        <button class="example" data-mode="teardown" data-product="Notion" data-example="">Teardown: Notion</button>
+        <button class="example" data-mode="teardown" data-product="Duolingo" data-example="">Teardown: Duolingo</button>
         <button class="example" data-example="Add a group booking option so a team can pick one meeting time together" data-product="Calendly">Group booking for a scheduling tool</button>
       </div>
     </section>
@@ -506,8 +567,8 @@
     <div class="row" style="align-items:flex-start;">
       <div>
         <div class="brand">PM <span>Buddy</span></div>
-        <h1>Feature Case Builder</h1>
-        <p class="subtitle">Pressure-test a feature idea like you'd scope it on a real team, or answer it in an interview.</p>
+        <div class="mode-tabs"><button class="mode-tab active" data-mode-tab="feature">Validate a feature</button><button class="mode-tab" data-mode-tab="teardown">Product teardown</button></div>
+        <p class="subtitle">Validate feature ideas, break down products, and export short case PDFs. For entry, mid and senior PMs.</p>
         <div class="user-chip" id="userChip"></div>
       </div>
       <button class="new-case-btn" id="newCaseBtnTop" style="flex-shrink:0;">+ New case</button>
@@ -529,6 +590,8 @@
 </div>
 
 <script src="/prompts.js"></script>
+<script src="/pdf.js"></script>
+<script src="/teardown.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

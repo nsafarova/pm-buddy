@@ -3,8 +3,11 @@
 const STORAGE_INDEX_KEY = "case-index";
 const PENDO_URL = "https://www.pendo.io/resources/the-2019-feature-adoption-report/";
 
-function newCase() {
+const LEVELS = [["learning", "Learning PM (entry level)"], ["working", "Working PM"], ["senior", "Senior PM or leader"]];
+
+function newCase(type) {
   return {
+    type: type || "feature", level: getLevel(), focus: "",
     id: null, ideaText: "", productName: "", research: true,
     questions: [], answers: [], analysis: null,
     researchContext: "", researchSources: [], researchNote: "", prd: null,
@@ -13,6 +16,29 @@ function newCase() {
 let current = newCase();
 let currentUser = null;
 let activeTag = null;
+let currentMode = "feature";
+
+// ---------- Level, author and mode ----------
+function getLevel() {
+  const v = localStorage.getItem("pmbuddy-level");
+  return LEVELS.some((l) => l[0] === v) ? v : "working";
+}
+function levelSelectHtml() {
+  return `<div class="field"><label>Your level</label><select id="levelSelect">${LEVELS.map((l) => `<option value="${l[0]}"${getLevel() === l[0] ? " selected" : ""}>${esc(l[1])}</option>`).join("")}</select><div class="toggle-hint" style="margin:6px 0 0;">Sets how much the answer explains versus how strategic it gets.</div></div>`;
+}
+function bindLevelSelect() {
+  const sel = document.getElementById("levelSelect");
+  if (sel) sel.addEventListener("change", () => { localStorage.setItem("pmbuddy-level", sel.value); current.level = sel.value; });
+}
+function getAuthor() {
+  try { return localStorage.getItem(nsKey("author")) || currentUser || ""; } catch (e) { return currentUser || ""; }
+}
+function setMode(mode, rerender) {
+  currentMode = mode === "teardown" ? "teardown" : "feature";
+  document.querySelectorAll("[data-mode-tab]").forEach((b) => b.classList.toggle("active", b.dataset.modeTab === currentMode));
+  if (rerender) { current = newCase(currentMode); renderIntakeView(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+}
+document.querySelectorAll("[data-mode-tab]").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.modeTab, true)));
 
 // ---------- Helpers ----------
 function esc(s) {
@@ -76,9 +102,11 @@ function showApp() {
   document.getElementById("switchUserLink").addEventListener("click", () => {
     localStorage.removeItem("pmbuddy-current-user");
     currentUser = null;
+    currentMode = "feature";
     current = newCase();
     showLanding();
   });
+  setMode(currentMode, false);
   renderIntakeView();
   renderSidebar();
 }
@@ -97,7 +125,8 @@ document.getElementById("loginNameInput").addEventListener("keydown", (e) => { i
 document.getElementById("loginBackLink").addEventListener("click", showLanding);
 document.querySelectorAll("[data-start]").forEach((b) => b.addEventListener("click", showLogin));
 document.querySelectorAll("[data-example]").forEach((b) => b.addEventListener("click", () => {
-  current = newCase();
+  currentMode = b.dataset.mode === "teardown" ? "teardown" : "feature";
+  current = newCase(currentMode);
   current.ideaText = b.dataset.example;
   current.productName = b.dataset.product || "";
   showLogin();
@@ -144,9 +173,10 @@ async function loadIndex() {
 async function saveIndex(idx) { try { await storageSet(STORAGE_INDEX_KEY, JSON.stringify(idx)); } catch (e) {} }
 async function saveCase() {
   const idx = await loadIndex();
-  const title = (current.productName ? current.productName + " — " : "") + current.ideaText.slice(0, 46) + (current.ideaText.length > 46 ? "…" : "");
+  const isTd = current.type === "teardown";
+  const title = isTd ? current.ideaText.slice(0, 60) : (current.productName ? current.productName + " — " : "") + current.ideaText.slice(0, 46) + (current.ideaText.length > 46 ? "…" : "");
   const tags = current.analysis && current.analysis.tags ? current.analysis.tags : [];
-  const entry = { id: current.id, title, createdAt: new Date().toISOString(), tags };
+  const entry = { id: current.id, title, createdAt: new Date().toISOString(), tags, type: current.type || "feature" };
   const existing = idx.find((e) => e.id === current.id);
   if (existing) entry.createdAt = existing.createdAt;
   const filtered = idx.filter((e) => e.id !== current.id);
@@ -176,7 +206,7 @@ async function renderSidebar() {
   filtered.forEach((e) => {
     const d = new Date(e.createdAt);
     const tagsHtml = (e.tags || []).length ? `<div class="tags">${e.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : "";
-    const item = el(`<div class="case-item">${esc(e.title)}<span class="date">${esc(d.toLocaleDateString())}</span>${tagsHtml}</div>`);
+    const item = el(`<div class="case-item"><span class="type-label ${e.type === "teardown" ? "td" : ""}">${e.type === "teardown" ? "Teardown" : "Feature"}</span>${esc(e.title)}<span class="date">${esc(d.toLocaleDateString())}</span>${tagsHtml}</div>`);
     item.addEventListener("click", () => loadCase(e.id));
     list.appendChild(item);
   });
@@ -186,7 +216,9 @@ async function loadCase(id) {
     const r = await storageGet("case:" + id);
     if (!r) return;
     current = Object.assign(newCase(), JSON.parse(r.value));
-    if (current.analysis) renderAnalysisView();
+    setMode(current.type, false);
+    if (current.analysis && current.type === "teardown") renderTeardownView();
+    else if (current.analysis) renderAnalysisView();
     else if (current.questions.length) renderQuestionsView();
     else renderIntakeView();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -240,6 +272,7 @@ function fmtNum(n) {
 
 // ---------- Views ----------
 function renderIntakeView() {
+  if (current.type === "teardown") { renderTeardownIntake(); return; }
   const content = document.getElementById("content");
   content.innerHTML = "";
   content.appendChild(el(`
@@ -252,6 +285,7 @@ function renderIntakeView() {
         <label>Product / company (optional)</label>
         <input type="text" id="productInput" maxlength="80" placeholder="e.g. Amplitude, Duolingo, IronCore" value="${esc(current.productName)}">
       </div>
+      ${levelSelectHtml()}
       <div class="toggle-row">
         <div class="toggle" id="researchToggle"><div class="knob"></div></div>
         <span class="toggle-label">Research first (recommended)</span>
@@ -263,6 +297,7 @@ function renderIntakeView() {
     </div>
   `));
 
+  bindLevelSelect();
   const toggle = document.getElementById("researchToggle");
   toggle.classList.toggle("on", current.research);
   toggle.addEventListener("click", () => { current.research = !current.research; toggle.classList.toggle("on", current.research); });
@@ -279,6 +314,7 @@ function renderIntakeView() {
     if (!idea) { errBox.innerHTML = '<div class="error-banner">Add a feature description first.</div>'; return; }
     current.ideaText = idea;
     current.productName = product;
+    current.level = getLevel();
     current.id = current.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
 
     const btn = document.getElementById("sharpenBtn");
@@ -349,6 +385,7 @@ function renderQuestionsView() {
         prompt: PMB_PROMPTS.analysis({
           ideaText: current.ideaText, productName: current.productName,
           questions: current.questions, answers: current.answers, researchContext: current.researchContext,
+          level: current.level,
         }),
         json: true, maxTokens: 4500,
       });
@@ -390,6 +427,7 @@ function renderAnalysisView() {
   const add = (html) => { if (html) wrap.appendChild(el(html)); };
 
   if (arr(a.tags).length) add(`<div class="analysis-tags">${a.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>`);
+  add(exportBarHtml("case"));
   add(card("The idea", current.productName || "General", `<p>${esc(current.ideaText)}</p>`));
   add(renderResearchCard());
 
@@ -458,13 +496,27 @@ function renderAnalysisView() {
     (a.what_would_change_my_mind ? `<p><strong>What would change my mind:</strong> ${esc(a.what_would_change_my_mind)}</p>` : "")));
 
   content.appendChild(wrap);
+  bindExportBar(wrap);
   renderPrdSection(wrap);
+}
+
+// ---------- PDF export bar ----------
+function exportBarHtml(kind) {
+  return `<div class="export-bar"><label class="author-lab">Prepared by <input id="pdfAuthor" type="text" maxlength="60" value="${esc(getAuthor())}" placeholder="Your name"></label><button class="new-case-btn" data-export="${esc(kind)}">Export PDF</button></div>`;
+}
+function bindExportBar(root) {
+  root.querySelectorAll("[data-export]").forEach((b) => b.addEventListener("click", () => {
+    const input = document.getElementById("pdfAuthor");
+    const author = input ? input.value.trim().slice(0, 60) : getAuthor();
+    storageSet("author", author);
+    exportPdf(b.dataset.export, author);
+  }));
 }
 
 // ---------- PRD ----------
 function renderPrdSection(wrap) {
   const a = current.analysis;
-  if (current.prd) { wrap.appendChild(el(renderPrdHtml(current.prd))); bindPrdButtons(wrap); return; }
+  if (current.prd) { wrap.appendChild(el(renderPrdHtml(current.prd))); bindPrdButtons(wrap); bindExportBar(wrap); return; }
   if (a.verdict !== "BUILD") return;
   const box = el(`
     <div class="card prd-cta">
@@ -539,7 +591,7 @@ function renderPrdHtml(d) {
     prdSection("Dependencies", ul(d.dependencies));
   return `<div class="card prd" id="prdDoc">
     <div class="row"><div><div class="section-title">${esc(d.title || "PRD")}</div><div class="section-sub">Draft PRD · generated from this case</div></div>
-    <div class="prd-actions"><button class="new-case-btn" id="prdCopy">Copy as Markdown</button><button class="new-case-btn" id="prdDownload">Download .md</button></div></div>
+    <div class="prd-actions"><button class="new-case-btn" data-export="prd">Export PDF</button><button class="new-case-btn" id="prdCopy">Copy as Markdown</button><button class="new-case-btn" id="prdDownload">Download .md</button></div></div>
     <div class="section-body">${body}<p class="note">Draft generated by AI from the answers and research in this case. Review every line, especially targets and scope, before sharing.</p></div></div>`;
 }
 
@@ -588,7 +640,7 @@ function bindPrdButtons(wrap) {
 }
 
 function startNewCase() {
-  current = newCase();
+  current = newCase(currentMode);
   renderIntakeView();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
